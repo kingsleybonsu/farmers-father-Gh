@@ -25,7 +25,7 @@ function HomeHero({ isAuthenticated }) {
             </Link>
           ) : (
             <Link className="primary-button hero-button" to="/register">
-              REGISTER
+              Become a Farmer
             </Link>
           )}
           <a
