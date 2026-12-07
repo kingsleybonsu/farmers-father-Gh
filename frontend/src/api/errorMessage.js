@@ -6,7 +6,7 @@ export function getUserFriendlyErrorMessage(
   fallbackMessage = "Request failed. Please try again.",
 ) {
   if (!error?.response) {
-    return "Can't reach the server. Check your internet connection and try again.";
+    return "Check your internet connection and try again.";
   }
 
   if (error.response.status >= 500) {

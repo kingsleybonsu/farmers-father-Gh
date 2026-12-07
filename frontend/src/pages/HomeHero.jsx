@@ -12,11 +12,10 @@ function HomeHero({ isAuthenticated }) {
   return (
     <section className="hero-section">
       <div className="hero-copy">
-        <p className="eyebrow">Fresh from the farm</p>
-        <h1> Connecting local farmers directly to buyers across Ghana.</h1>
+        <p className="eyebrow">Fresh from Ghanaian farms</p>
+        <h1>Buy straight from the farmer.</h1>
         <p>
-          Discover farm-fresh fruits, grains, tubers, and livestock listings from real local growers.
-          Join the marketplace and start selling or buying today.
+          Browse farms near you, send an order request, and pay only when you see your produce.
         </p>
         <div className="hero-actions">
           {isAuthenticated ? (

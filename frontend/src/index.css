@@ -3022,17 +3022,19 @@ select:disabled {
   grid-template-columns: 1fr;
   gap: 1.5rem;
   align-items: center;
-  background: linear-gradient(180deg, rgba(29,106,58,0.27), var(--hero-overlay)),
+  background: linear-gradient(90deg, rgba(8, 24, 15, 0.82) 0%, rgba(8, 24, 15, 0.58) 58%, rgba(8, 24, 15, 0.18) 100%),
     url('./assets/images/hero.jpg') center/cover no-repeat;
   color: white;
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: 1rem;
-  padding: 2rem;
-  margin-bottom: 1.5rem;
+  min-height: 24rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+  text-align: left;
 }
 
 .hero-copy {
-  max-width: 680px;
+  max-width: 650px;
   position: relative;
   z-index: 2;
 }
@@ -3045,17 +3047,23 @@ select:disabled {
   text-transform: uppercase;
 }
 
+.hero-section .eyebrow {
+  color: #cde5b8;
+}
+
 .hero-section h1 {
   margin: 0 0 1rem;
-  font-size: clamp(2.4rem, 4vw, 3.8rem);
-  line-height: 1.03;
+  color: #fff;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  line-height: 1;
+  overflow-wrap: anywhere;
 }
 
 .hero-section p {
   margin: 0 0 1.5rem;
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 1rem;
-  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 1.05rem;
+  line-height: 1.55;
 }
 
 .hero-actions {
@@ -3430,10 +3438,14 @@ select:disabled {
     grid-template-columns: 1fr;
   }
   .hero-section {
+    min-height: 20rem;
     padding: 1.25rem;
     border-radius: 1rem;
   }
-  .hero-section h1 { font-size: 1.6rem; }
+  .hero-section h1 {
+    max-width: 18rem;
+    font-size: clamp(2rem, 10vw, 2.35rem);
+  }
   .nav-links { display: none; }
   .mobile-nav { display: block; }
   .mobile-cart-link { display: inline-flex; }
