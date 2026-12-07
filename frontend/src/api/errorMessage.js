@@ -1,5 +1,5 @@
 const SERVER_ERROR_MESSAGE =
-  "Something went wrong. Please try again in a moment or check your internet connection.";
+  "Something went wrong. Please check your internet connection.";
 
 export function getUserFriendlyErrorMessage(
   error,
