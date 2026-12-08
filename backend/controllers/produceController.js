@@ -10,6 +10,13 @@ const {
 
 const FARMERS_PER_PAGE = 12;
 const PRODUCE_PER_PAGE = 12;
+const SEARCHABLE_FIELDS = [
+  "name",
+  "category",
+  "farmerName",
+  "farmName",
+  "location",
+];
 const SUGGESTION_FIELDS = [
   { type: "produce", field: "name" },
   { type: "farmer", field: "farmerName" },
@@ -152,7 +159,13 @@ exports.getAllProduce = async (req, res, next) => {
     }
 
     if (searchTerm) {
-      match.$text = { $search: searchTerm };
+      const searchTokens = searchTerm.split(/\s+/).filter(Boolean);
+      match.$or = searchTokens.flatMap((token) => {
+        const regex = escapeRegex(token);
+        return SEARCHABLE_FIELDS.map((field) => ({
+          [field]: { $regex: regex, $options: "i" },
+        }));
+      });
     }
 
     const [pageResult] = await Produce.aggregate([
@@ -176,53 +189,66 @@ exports.getAllProduce = async (req, res, next) => {
     ]);
 
     const pageFarmerIds = pageResult.farmers.map(({ _id }) => _id);
-    const farmerGroups = pageFarmerIds.length
-      ? await Produce.aggregate([
-          { $match: { ...match, farmer: { $in: pageFarmerIds } } },
-          {
-            $sort: searchTerm
-              ? { score: { $meta: "textScore" }, createdAt: -1, _id: 1 }
-              : { createdAt: -1, _id: 1 },
-          },
-          {
-            $group: {
-              _id: "$farmer",
-              farmerName: { $first: "$farmerName" },
-              farmName: { $first: "$farmName" },
-              avatarStyle: { $first: "$avatarStyle" },
-              item: {
-                $first: {
-                  _id: "$_id",
-                  name: "$name",
-                  category: "$category",
-                  status: "$status",
-                  quantity: "$quantity",
-                  unit: "$unit",
-                  price: "$price",
-                  location: "$location",
-                  imageUrl: "$imageUrl",
-                },
-              },
-              totalProduce: { $sum: 1 },
-            },
-          },
-        ])
+    const pageListings = pageFarmerIds.length
+      ? await Produce.find({ ...match, farmer: { $in: pageFarmerIds } })
+          .sort({ createdAt: -1, _id: 1 })
+          .select(
+            "farmer farmerName farmName avatarStyle name category status quantity unit price location imageUrl createdAt",
+          )
+          .lean()
       : [];
-    const farmerById = new Map(
-      farmerGroups.map((group) => [
-        group._id.toString(),
-        {
-          id: group._id.toString(),
-          farmerName: group.farmerName,
-          farmName: group.farmName,
-          avatarStyle: group.avatarStyle || "neutral",
-          items: [group.item],
-          totalProduce: group.totalProduce,
-        },
-      ]),
-    );
+    const searchTokens = searchTerm
+      ? searchTerm.toLowerCase().split(/\s+/).filter(Boolean)
+      : [];
+    const farmerGroups = new Map();
+
+    for (const listing of pageListings) {
+      const farmerId = listing.farmer.toString();
+      let group = farmerGroups.get(farmerId);
+      if (!group) {
+        group = {
+          id: farmerId,
+          farmerName: listing.farmerName,
+          farmName: listing.farmName,
+          avatarStyle: listing.avatarStyle || "neutral",
+          items: [],
+          totalProduce: 0,
+          previewScore: -1,
+        };
+        farmerGroups.set(farmerId, group);
+      }
+
+      group.totalProduce += 1;
+      const listingName = listing.name.toLowerCase();
+      const listingCategory = listing.category.toLowerCase();
+      const previewScore = searchTokens.reduce(
+        (score, token) =>
+          score +
+          (listingName.includes(token) ? 2 : 0) +
+          (listingCategory.includes(token) ? 1 : 0),
+        0,
+      );
+
+      if (previewScore > group.previewScore) {
+        group.items = [
+          {
+            _id: listing._id,
+            name: listing.name,
+            category: listing.category,
+            status: listing.status,
+            quantity: listing.quantity,
+            unit: listing.unit,
+            price: listing.price,
+            location: listing.location,
+            imageUrl: listing.imageUrl,
+          },
+        ];
+        group.previewScore = previewScore;
+      }
+    }
+
     const farmers = pageFarmerIds
-      .map((farmerId) => farmerById.get(farmerId.toString()))
+      .map((farmerId) => farmerGroups.get(farmerId.toString()))
       .filter(Boolean);
     const totalFarmers = pageResult.count[0]?.totalFarmers || 0;
 
