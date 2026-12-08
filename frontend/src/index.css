@@ -1763,6 +1763,38 @@ select:disabled {
   font-size: 0.9rem;
 }
 
+.farmer-category-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--card-soft);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.farmer-category-filter-bar button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.farmer-category-filter-bar button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 .farmer-detail-produce-list {
   display: grid;
   gap: 0.7rem;
@@ -3281,6 +3313,12 @@ select:disabled {
 
   .farmer-detail-listings-heading {
     align-items: flex-start;
+  }
+
+  .farmer-category-filter-bar {
+    gap: 0.25rem 0.4rem;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.8rem;
   }
 
   .farmer-produce-item {

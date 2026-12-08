@@ -175,6 +175,28 @@ function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismis
           farmers.map((farmer) => {
             const avatar = avatarStyles[farmer.avatarStyle] || avatarStyles.neutral;
             const AvatarIcon = avatar.icon;
+            const previewItem = farmer.items[0];
+            const activeSearch = searchTerm.trim();
+            const searchMatchesPreviewItem = activeSearch && [previewItem?.name, previewItem?.category]
+              .some((value) => typeof value === 'string' && value.toLowerCase().includes(activeSearch.toLowerCase()));
+            const storefrontCategory = category !== 'All'
+              ? category
+              : searchMatchesPreviewItem
+                ? previewItem.category
+                : '';
+            const storefrontLabelCategory = category !== 'All'
+              ? category
+              : previewItem?.category || '';
+            const storefrontLink = storefrontCategory
+              ? `/farmers/${farmer.id}?category=${encodeURIComponent(storefrontCategory)}`
+              : `/farmers/${farmer.id}`;
+            const storefrontLinkLabel = farmer.totalProduce === 1
+              ? 'View storefront'
+              : activeSearch
+                ? storefrontLabelCategory
+                  ? `View more ${storefrontLabelCategory} products`
+                  : 'View more products'
+                : `View all ${farmer.totalProduce} products`;
 
             return (
               <article key={farmer.id} className="farmer-profile-card">
@@ -242,8 +264,8 @@ function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismis
                     );
                   })}
                 </div>
-                <Link className="farmer-more-link" to={`/farmers/${farmer.id}`}>
-                  {farmer.totalProduce === 1 ? 'View storefront' : `View all ${farmer.totalProduce} products`}
+                <Link className="farmer-more-link" to={storefrontLink}>
+                  {storefrontLinkLabel}
                 </Link>
               </article>
             );

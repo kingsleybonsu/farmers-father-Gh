@@ -116,12 +116,14 @@ function FarmerPage() {
   const [highlightedProduceId, setHighlightedProduceId] = useState('');
   const [loadedFarmerId, setLoadedFarmerId] = useState('');
   const requestId = useRef(0);
-  const handledHighlightRequests = useRef(new Set());
+  const handledListingQueryRequests = useRef(new Set());
   const listingsRef = useRef({ produce, page, hasMore });
   const loadingRef = useRef(loading);
   listingsRef.current = { produce, page, hasMore };
   loadingRef.current = loading;
   const targetProduceId = searchParams.get('produce');
+  const categoryParam = searchParams.get('category') || '';
+  const categoryFilter = categoryParam.trim().toLowerCase();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -175,15 +177,16 @@ function FarmerPage() {
   };
 
   useEffect(() => {
+    const hasCategoryFilter = Boolean(categoryFilter);
     if (
-      !targetProduceId ||
+      (!targetProduceId && !hasCategoryFilter) ||
       !farmer ||
       loadedFarmerId !== farmerId ||
       loadingRef.current
     ) return undefined;
 
-    const requestKey = `${farmerId}:${targetProduceId}`;
-    if (handledHighlightRequests.current.has(requestKey)) return undefined;
+    const requestKey = `${farmerId}:${targetProduceId || ''}:${categoryFilter}`;
+    if (handledListingQueryRequests.current.has(requestKey)) return undefined;
 
     let cancelled = false;
     const controller = new AbortController();
@@ -191,18 +194,44 @@ function FarmerPage() {
     let currentPage = listingsRef.current.page;
     let morePages = listingsRef.current.hasMore;
 
-    const clearTargetParameter = () => {
+    const matchesCategory = (item) => (
+      typeof item.category === 'string' &&
+      item.category.trim().toLowerCase() === categoryFilter
+    );
+
+    const clearQueryParameters = (removeCategory) => {
       const nextParams = new URLSearchParams(searchParams);
-      nextParams.delete('produce');
-      setSearchParams(nextParams, { replace: true });
+      let changed = false;
+      if (targetProduceId) {
+        nextParams.delete('produce');
+        changed = true;
+      }
+      if (removeCategory) {
+        nextParams.delete('category');
+        changed = true;
+      }
+      if (changed) setSearchParams(nextParams, { replace: true });
     };
 
-    const findAndHighlightProduce = async () => {
+    const findRequestedListings = async () => {
       let targetItem = loadedProduce.find(
         (item) => item._id === targetProduceId,
       );
+      let categoryItem = hasCategoryFilter
+        ? loadedProduce.find(matchesCategory)
+        : null;
+      const targetIsOutsideCategory = () => (
+        hasCategoryFilter &&
+        targetItem &&
+        !matchesCategory(targetItem)
+      );
 
-      while (!targetItem && morePages && !cancelled) {
+      while (
+        ((!targetItem && targetProduceId) ||
+          (hasCategoryFilter && !categoryItem && !targetIsOutsideCategory())) &&
+        morePages &&
+        !cancelled
+      ) {
         setLoading(true);
         const response = await api.get(`/produce/farmers/${farmerId}`, {
           params: { page: currentPage + 1 },
@@ -220,21 +249,32 @@ function FarmerPage() {
         targetItem = loadedProduce.find(
           (item) => item._id === targetProduceId,
         );
+        if (hasCategoryFilter) {
+          categoryItem = loadedProduce.find(matchesCategory);
+        }
       }
 
       if (cancelled) return;
       if (targetItem) {
         setHighlightedProduceId(targetProduceId);
       }
-      handledHighlightRequests.current.add(requestKey);
+      const removeCategory = hasCategoryFilter && (
+        !categoryItem || targetIsOutsideCategory()
+      );
+      handledListingQueryRequests.current.add(requestKey);
       setLoading(false);
-      clearTargetParameter();
+      clearQueryParameters(removeCategory);
     };
 
-    findAndHighlightProduce().catch((err) => {
+    findRequestedListings().catch((err) => {
       if (!cancelled) {
-        handledHighlightRequests.current.add(requestKey);
-        setError(getUserFriendlyErrorMessage(err, 'Unable to load this produce item.'));
+        handledListingQueryRequests.current.add(requestKey);
+        setError(getUserFriendlyErrorMessage(
+          err,
+          targetProduceId
+            ? 'Unable to load this produce item.'
+            : 'Unable to load produce. Please try again.',
+        ));
         setLoading(false);
       }
     });
@@ -245,6 +285,7 @@ function FarmerPage() {
     };
   }, [
     targetProduceId,
+    categoryFilter,
     farmerId,
     farmer,
     loadedFarmerId,
@@ -270,6 +311,35 @@ function FarmerPage() {
       window.clearTimeout(timeoutId);
     };
   }, [highlightedProduceId]);
+
+  const filteredProduce = categoryFilter
+    ? produce.filter((item) => (
+      typeof item.category === 'string' &&
+      item.category.trim().toLowerCase() === categoryFilter
+    ))
+    : produce;
+  const targetItem = targetProduceId
+    ? produce.find((item) => item._id === targetProduceId)
+    : null;
+  const targetOutsideCategory = Boolean(
+    categoryFilter &&
+    targetItem &&
+    targetItem.category?.trim().toLowerCase() !== categoryFilter
+  );
+  const categoryFilterIgnored = Boolean(
+    categoryFilter &&
+    (targetOutsideCategory || (!loading && !hasMore && !filteredProduce.length))
+  );
+  const applyCategoryFilter = Boolean(categoryFilter && !categoryFilterIgnored);
+  const visibleProduce = applyCategoryFilter ? filteredProduce : produce;
+  const showCategoryFilter = applyCategoryFilter && filteredProduce.length > 0;
+  const displayedCategory = filteredProduce[0]?.category || categoryParam.trim();
+
+  const showAllProduce = () => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('category');
+    setSearchParams(nextParams, { replace: true });
+  };
 
   const avatar = avatarStyles[farmer?.avatarStyle] || avatarStyles.neutral;
   const AvatarIcon = avatar.icon;
@@ -298,11 +368,20 @@ function FarmerPage() {
           </aside>
           <div className="farmer-detail-listings-heading">
             <h2>Available produce</h2>
-            <span>{produce.length} of {totalProduce} shown</span>
+            <span>{visibleProduce.length} of {totalProduce} shown</span>
           </div>
-          {produce.length ? (
+          {showCategoryFilter && (
+            <div className="farmer-category-filter-bar">
+              <span>Showing {displayedCategory} only</span>
+              <span aria-hidden="true">·</span>
+              <button type="button" onClick={showAllProduce}>
+                Show all {totalProduce} products
+              </button>
+            </div>
+          )}
+          {visibleProduce.length ? (
             <div className="farmer-detail-produce-list">
-              {produce.map((item) => (
+              {visibleProduce.map((item) => (
                 <FarmerProduceItem
                   key={item._id}
                   item={item}
@@ -312,6 +391,10 @@ function FarmerPage() {
                 />
               ))}
             </div>
+          ) : applyCategoryFilter && (loading || hasMore) ? (
+            <p className="empty-state">Loading {displayedCategory} produce...</p>
+          ) : applyCategoryFilter ? (
+            <p className="empty-state">No {displayedCategory} produce listings found.</p>
           ) : (
             <p className="empty-state">This farmer has no active produce listings.</p>
           )}
