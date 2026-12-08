@@ -175,11 +175,8 @@ button {
 .cart-nav-link svg {
   width: 1.35rem;
   height: 1.35rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
+  fill: currentColor;
+  color: currentColor;
 }
 
 .cart-count-badge {
@@ -269,6 +266,18 @@ button {
   font-size: 1.2rem;
 }
 
+.navbar-search-clear svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.navbar-search-submit svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
 .navbar-search-input.has-value {
   padding-right: 2.6rem;
 }
@@ -309,6 +318,12 @@ button {
   border-color: rgba(255, 255, 255, 0.25);
   color: white;
   font-weight: 700;
+}
+
+.quantity-stepper button svg {
+  width: 0.85em;
+  height: 0.85em;
+  fill: currentColor;
 }
 
 .nav-auth-button {
@@ -395,6 +410,12 @@ button {
   font-size: 1rem;
 }
 
+.account-avatar svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
 .account-first-name {
   min-width: 0;
   overflow: hidden;
@@ -425,6 +446,12 @@ button {
   font: inherit;
   font-size: 0.9rem;
   cursor: pointer;
+}
+
+.nav-dropdown-menu.account-dropdown-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .nav-dropdown-menu.account-dropdown-menu a:hover,
@@ -559,6 +586,12 @@ button {
   font-size: 1.05rem;
 }
 
+.farmer-nav-icon svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
 .farmer-bottom-nav {
   display: none;
 }
@@ -636,8 +669,17 @@ button {
 }
 
 .dashboard-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   white-space: nowrap;
   text-decoration: none;
+}
+
+.dashboard-add svg {
+  width: 0.9em;
+  height: 0.9em;
+  fill: currentColor;
 }
 
 .dashboard-stats {
@@ -1025,8 +1067,11 @@ button {
   color: white;
 }
 
-.suggestion-chip > span:first-child {
+.suggestion-chip > svg {
   flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
 }
 
 .suggestion-chip-text {
@@ -1155,7 +1200,7 @@ button {
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.avatar-option span {
+.avatar-option > svg {
   font-size: 1.8rem;
 }
 
@@ -1316,11 +1361,14 @@ select:disabled {
   place-items: center;
   width: 1.25rem;
   height: 1.25rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 1.25rem;
   line-height: 1;
+}
+
+.safety-notice-icon svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
 }
 
 .farmer-profile-header {
@@ -1412,11 +1460,7 @@ select:disabled {
 .marketplace-add-button svg {
   width: 1.1rem;
   height: 1.1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
+  fill: currentColor;
 }
 
 .marketplace-add-button:hover:not(:disabled),
@@ -1655,8 +1699,16 @@ select:disabled {
 }
 
 .farmer-back-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   margin-bottom: 1.5rem;
+}
+
+.farmer-back-link svg {
+  width: 0.9em;
+  height: 0.9em;
+  fill: currentColor;
 }
 
 .farmer-detail-header {
@@ -3144,14 +3196,34 @@ select:disabled {
   line-height: 1;
 }
 
+.mobile-theme-toggle svg,
+.mobile-menu-theme-toggle svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.mobile-menu-theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .hamburger-button {
   display: inline-flex;
-  flex-direction: column;
-  gap: 0.3rem;
+  align-items: center;
+  justify-content: center;
   border: none;
   background: transparent;
   padding: 0.5rem;
   color: white;
+  font-size: 1.35rem;
+}
+
+.hamburger-button svg {
+  width: 1.375rem;
+  height: 1.95rem;
+  fill: currentColor;
 }
 
 @media (max-width: 640px) {
@@ -3256,13 +3328,6 @@ select:disabled {
 
 :root[data-theme='dark'] .add-to-cart-button {
   color: #0e1d17;
-}
-
-.hamburger-button .bar {
-  width: 22px;
-  height: 2px;
-  background: white;
-  border-radius: 999px;
 }
 
 .mobile-menu {

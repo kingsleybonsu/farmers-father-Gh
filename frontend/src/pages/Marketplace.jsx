@@ -2,6 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import api from '../api/axios.js';
 import { getUserFriendlyErrorMessage } from '../api/errorMessage.js';
+import {
+  FaCartShopping,
+  FaCircleInfo,
+  FaPerson,
+  FaPersonDress,
+  FaTractor,
+  FaWheatAwn,
+} from 'react-icons/fa6';
 
 const categories = ['All', 'Fruits', 'Vegetables', 'Grains', 'Tubers', 'Livestock'];
 const produceStatusLabels = {
@@ -10,10 +18,10 @@ const produceStatusLabels = {
   coming_soon: 'Coming soon',
 };
 const avatarStyles = {
-  male: { symbol: '👨‍🌾', color: '#d9f0ff' },
-  female: { symbol: '👩‍🌾', color: '#fce7f3' },
-  neutral: { symbol: '🌾', color: '#e7f6e9' },
-  farm: { symbol: '🚜', color: '#fff0d5' },
+  male: { icon: FaPerson, color: '#d9f0ff' },
+  female: { icon: FaPersonDress, color: '#fce7f3' },
+  neutral: { icon: FaWheatAwn, color: '#e7f6e9' },
+  farm: { icon: FaTractor, color: '#fff0d5' },
 };
 
 function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismissed }) {
@@ -153,7 +161,7 @@ function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismis
       </div>
       {error && <div className="form-error">{error}</div>}
       <aside className="safety-notice compact" role="note">
-        <span className="safety-notice-icon" aria-hidden="true">i</span>
+        <span className="safety-notice-icon" aria-hidden="true"><FaCircleInfo aria-hidden="true" /></span>
         <p>Never pay before you see the produce.</p>
       </aside>
       <div className="farmer-card-grid">
@@ -166,13 +174,14 @@ function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismis
         ) : (
           farmers.map((farmer) => {
             const avatar = avatarStyles[farmer.avatarStyle] || avatarStyles.neutral;
+            const AvatarIcon = avatar.icon;
 
             return (
               <article key={farmer.id} className="farmer-profile-card">
                 <Link className="farmer-profile-link" to={`/farmers/${farmer.id}`}>
                   <div className="farmer-profile-header">
                     <div className="farmer-profile-avatar" style={{ backgroundColor: avatar.color }}>
-                      <span>{avatar.symbol}</span>
+                      <AvatarIcon aria-hidden="true" />
                     </div>
                     <div>
                       <h2>{farmer.farmerName}</h2>
@@ -189,7 +198,7 @@ function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismis
                     return (
                       <div key={item._id} className={`farmer-produce-item${status === 'sold_out' ? ' sold-out' : ''}`}>
                         <div className="marketplace-produce-image">
-                          <span className="marketplace-image-fallback" aria-hidden="true">🌾</span>
+                          <span className="marketplace-image-fallback" aria-hidden="true"><FaWheatAwn /></span>
                           {item.imageUrl && (
                             <img
                               src={item.imageUrl}
@@ -224,11 +233,7 @@ function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismis
                             <span className="marketplace-add-label">{produceStatusLabels[status]}</span>
                           ) : (
                             <>
-                              <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" />
-                                <circle cx="10" cy="20" r="1.2" />
-                                <circle cx="18" cy="20" r="1.2" />
-                              </svg>
+                              <FaCartShopping aria-hidden="true" />
                               <span className="marketplace-add-label">Add to cart</span>
                             </>
                           )}

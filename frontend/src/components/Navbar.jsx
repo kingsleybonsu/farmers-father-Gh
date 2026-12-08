@@ -3,19 +3,36 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import HamburgerMenu from './HamburgerMenu.jsx';
 import logoIcon from '../assets/images/logo-icon-white.png';
 import { useCart } from '../context/CartContext.jsx';
+import {
+  FaBagShopping,
+  FaCartShopping,
+  FaChevronDown,
+  FaHouse,
+  FaLeaf,
+  FaLocationDot,
+  FaMagnifyingGlass,
+  FaMoon,
+  FaPerson,
+  FaPersonDress,
+  FaSun,
+  FaTractor,
+  FaUser,
+  FaWheatAwn,
+  FaXmark,
+} from 'react-icons/fa6';
 
 const suggestionIcons = {
-  produce: '🌿',
-  farmer: '👤',
-  farm: '🏡',
-  location: '📍',
+  produce: FaLeaf,
+  farmer: FaUser,
+  farm: FaHouse,
+  location: FaLocationDot,
 };
 
 const avatarStyles = {
-  male: { symbol: '👨‍🌾', color: '#d9f0ff' },
-  female: { symbol: '👩‍🌾', color: '#fce7f3' },
-  neutral: { symbol: '🌾', color: '#e7f6e9' },
-  farm: { symbol: '🚜', color: '#fff0d5' },
+  male: { icon: FaPerson, color: '#d9f0ff' },
+  female: { icon: FaPersonDress, color: '#fce7f3' },
+  neutral: { icon: FaWheatAwn, color: '#e7f6e9' },
+  farm: { icon: FaTractor, color: '#fff0d5' },
 };
 
 function Navbar({
@@ -139,7 +156,9 @@ function Navbar({
     ?.trim()
     .split(/\s+/)[0] || 'Account';
   const farmerAvatar = avatarStyles[localStorage.getItem('farmerAvatar')] || avatarStyles.neutral;
-  const buyerAvatar = { symbol: '🛍️', color: '#e7f6e9' };
+  const FarmerAvatarIcon = farmerAvatar.icon;
+  const buyerAvatar = { icon: FaBagShopping, color: '#e7f6e9' };
+  const BuyerAvatarIcon = buyerAvatar.icon;
 
   return (
     <header className="navbar">
@@ -169,11 +188,11 @@ function Navbar({
               maxLength={100}
             />
             {searchValue && (
-              <button className="navbar-search-clear" type="button" onClick={clearSearch} aria-label="Clear search">×</button>
+              <button className="navbar-search-clear" type="button" onClick={clearSearch} aria-label="Clear search"><FaXmark aria-hidden="true" /></button>
             )}
           </label>
           <button className="navbar-search-submit" type="submit" aria-label="Search" title="Search">
-            <span aria-hidden="true">⌕</span>
+            <FaMagnifyingGlass aria-hidden="true" />
           </button>
         </form>
         <div
@@ -182,32 +201,31 @@ function Navbar({
           role="listbox"
           aria-label="Search suggestions"
         >
-          {suggestionsVisible && suggestions.map((suggestion, index) => (
-            <button
-              key={`${suggestion.type}-${suggestion.value}`}
-              id={`marketplace-suggestion-${index}`}
-              className={`suggestion-chip${index === activeSuggestion ? ' active' : ''}`}
-              type="button"
-              role="option"
-              aria-selected={index === activeSuggestion}
-              title={suggestion.value}
-              onMouseEnter={() => setActiveSuggestion(index)}
-              onClick={() => selectSuggestion(suggestion)}
-            >
-              <span aria-hidden="true">{suggestionIcons[suggestion.type]}</span>
-              <span className="suggestion-chip-text">{suggestion.value}</span>
-            </button>
-          ))}
+          {suggestionsVisible && suggestions.map((suggestion, index) => {
+            const SuggestionIcon = suggestionIcons[suggestion.type];
+            return (
+              <button
+                key={`${suggestion.type}-${suggestion.value}`}
+                id={`marketplace-suggestion-${index}`}
+                className={`suggestion-chip${index === activeSuggestion ? ' active' : ''}`}
+                type="button"
+                role="option"
+                aria-selected={index === activeSuggestion}
+                title={suggestion.value}
+                onMouseEnter={() => setActiveSuggestion(index)}
+                onClick={() => selectSuggestion(suggestion)}
+              >
+                {SuggestionIcon && <SuggestionIcon aria-hidden="true" />}
+                <span className="suggestion-chip-text">{suggestion.value}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
       <nav className={`nav-links${isAuthenticated || isBuyerAuthenticated ? ' authenticated-nav-links' : ' public-nav-links'}`}>
         <Link className="cart-nav-link" to="/cart" aria-label={`Shopping cart, ${itemCount} items`}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" />
-            <circle cx="10" cy="20" r="1.2" />
-            <circle cx="18" cy="20" r="1.2" />
-          </svg>
+          <FaCartShopping aria-hidden="true" />
           <span className="cart-count-badge">{itemCount > 99 ? '99+' : itemCount}</span>
           <span className="cart-nav-label">Cart</span>
         </Link>
@@ -225,9 +243,9 @@ function Navbar({
                 aria-expanded={accountOpen}
                 aria-controls="buyer-account-menu"
               >
-                <span className="account-avatar" style={{ backgroundColor: buyerAvatar.color }} aria-hidden="true">{buyerAvatar.symbol}</span>
+                <span className="account-avatar" style={{ backgroundColor: buyerAvatar.color }} aria-hidden="true"><BuyerAvatarIcon aria-hidden="true" /></span>
                 <span className="account-first-name">{firstName}</span>
-                <span aria-hidden="true">⌄</span>
+                <FaChevronDown aria-hidden="true" />
               </button>
               {accountOpen && (
                 <div className="nav-dropdown-menu account-dropdown-menu" id="buyer-account-menu" role="menu">
@@ -235,7 +253,7 @@ function Navbar({
                   <Link role="menuitem" to="/cart" onClick={closeAccountMenu}>Cart</Link>
                   <Link role="menuitem" to="/my-orders" onClick={closeAccountMenu}>My orders</Link>
                   <button role="menuitem" type="button" onClick={onThemeToggle}>
-                    {theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode'}
+                    {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />} {theme === 'dark' ? 'Light mode' : 'Dark mode'}
                   </button>
                   <div className="account-menu-separator" role="separator" />
                   <button role="menuitem" className="account-menu-logout" type="button" onClick={() => { closeAccountMenu(); onBuyerLogout(); }}>
@@ -260,9 +278,9 @@ function Navbar({
                 aria-expanded={accountOpen}
                 aria-controls="account-menu"
               >
-                <span className="account-avatar" style={{ backgroundColor: farmerAvatar.color }} aria-hidden="true">{farmerAvatar.symbol}</span>
+                <span className="account-avatar" style={{ backgroundColor: farmerAvatar.color }} aria-hidden="true"><FarmerAvatarIcon aria-hidden="true" /></span>
                 <span className="account-first-name">{firstName}</span>
-                <span aria-hidden="true">⌄</span>
+                <FaChevronDown aria-hidden="true" />
               </button>
               {accountOpen && (
                 <div className="nav-dropdown-menu account-dropdown-menu" id="account-menu" role="menu">
@@ -271,7 +289,7 @@ function Navbar({
                   <Link role="menuitem" to="/profile" onClick={closeAccountMenu}>Profile</Link>
                   <Link role="menuitem" to="/settings" onClick={closeAccountMenu}>Settings</Link>
                   <button role="menuitem" type="button" onClick={onThemeToggle}>
-                    {theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode'}
+                    {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />} {theme === 'dark' ? 'Light mode' : 'Dark mode'}
                   </button>
                   <div className="account-menu-separator" role="separator" />
                   <button role="menuitem" className="account-menu-logout" type="button" onClick={() => { closeAccountMenu(); onLogout(); }}>
@@ -284,7 +302,7 @@ function Navbar({
         ) : (
           <>
             <button type="button" className="theme-toggle nav-theme-icon" onClick={onThemeToggle} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Light mode' : 'Dark mode'}>
-              {theme === 'dark' ? '☀️' : '🌙'}
+              {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
             </button>
             <Link className="nav-link" to="/login">Login</Link>
             <Link className="nav-button nav-auth-button" to="/register">Register</Link>

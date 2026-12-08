@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import buyerApi from '../api/buyerApi.js';
 import { getUserFriendlyErrorMessage } from '../api/errorMessage.js';
 import { groupItemsByFarmer, useCart } from '../context/CartContext.jsx';
+import { FaMinus, FaPlus, FaWheatAwn } from 'react-icons/fa6';
 
 function Cart({ isAuthenticated, isBuyerAuthenticated, onFarmerLogout }) {
   const {
@@ -117,7 +118,7 @@ function Cart({ isAuthenticated, isBuyerAuthenticated, onFarmerLogout }) {
               {group.items.map((item) => (
                 <li className="cart-item" key={item.produceId}>
                   <div className="cart-item-image">
-                    <span aria-hidden="true">🌾</span>
+                    <span aria-hidden="true"><FaWheatAwn /></span>
                     {item.imageUrl && (
                       <img
                         src={item.imageUrl}
@@ -139,7 +140,7 @@ function Cart({ isAuthenticated, isBuyerAuthenticated, onFarmerLogout }) {
                         onClick={() => updateQuantity(item.produceId, item.quantity - 1)}
                         disabled={item.quantity <= 1}
                       >
-                        −
+                        <FaMinus aria-hidden="true" />
                       </button>
                       <span aria-live="polite">{item.quantity}</span>
                       <button
@@ -148,7 +149,7 @@ function Cart({ isAuthenticated, isBuyerAuthenticated, onFarmerLogout }) {
                         onClick={() => updateQuantity(item.produceId, item.quantity + 1)}
                         disabled={item.quantity >= item.maxQuantity}
                       >
-                        +
+                        <FaPlus aria-hidden="true" />
                       </button>
                     </div>
                     <button

@@ -3,12 +3,22 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import api from '../api/axios.js';
 import { getUserFriendlyErrorMessage } from '../api/errorMessage.js';
 import { useCart } from '../context/CartContext.jsx';
+import {
+  FaArrowLeft,
+  FaCircleInfo,
+  FaMinus,
+  FaPerson,
+  FaPersonDress,
+  FaPlus,
+  FaTractor,
+  FaWheatAwn,
+} from 'react-icons/fa6';
 
 const avatarStyles = {
-  male: { symbol: '👨‍🌾', color: '#d9f0ff' },
-  female: { symbol: '👩‍🌾', color: '#fce7f3' },
-  neutral: { symbol: '🌾', color: '#e7f6e9' },
-  farm: { symbol: '🚜', color: '#fff0d5' },
+  male: { icon: FaPerson, color: '#d9f0ff' },
+  female: { icon: FaPersonDress, color: '#fce7f3' },
+  neutral: { icon: FaWheatAwn, color: '#e7f6e9' },
+  farm: { icon: FaTractor, color: '#fff0d5' },
 };
 
 const produceStatusLabels = {
@@ -59,7 +69,7 @@ function FarmerProduceItem({ item, farmerId, farmName, highlightedProduceId }) {
       className={`farmer-produce-item${status === 'sold_out' ? ' sold-out' : ''}${highlightedProduceId === item._id ? ' marketplace-target-highlight' : ''}`}
     >
       <div className="marketplace-produce-image">
-        <span className="marketplace-image-fallback" aria-hidden="true">🌾</span>
+        <span className="marketplace-image-fallback" aria-hidden="true"><FaWheatAwn aria-hidden="true" /></span>
         {item.imageUrl && (
           <img
             src={item.imageUrl}
@@ -81,9 +91,9 @@ function FarmerProduceItem({ item, farmerId, farmName, highlightedProduceId }) {
       </div>
       <div className="cart-add-controls">
         <div className="quantity-stepper" aria-label={`Quantity for ${item.name}`}>
-          <button type="button" aria-label={`Decrease ${item.name} quantity`} onClick={() => setQuantity((current) => Math.max(1, current - 1))} disabled={unavailable || quantity <= 1}>−</button>
+          <button type="button" aria-label={`Decrease ${item.name} quantity`} onClick={() => setQuantity((current) => Math.max(1, current - 1))} disabled={unavailable || quantity <= 1}><FaMinus aria-hidden="true" /></button>
           <span aria-live="polite">{quantity}</span>
-          <button type="button" aria-label={`Increase ${item.name} quantity`} onClick={() => setQuantity((current) => Math.min(stock, current + 1))} disabled={unavailable || quantity >= stock}>+</button>
+          <button type="button" aria-label={`Increase ${item.name} quantity`} onClick={() => setQuantity((current) => Math.min(stock, current + 1))} disabled={unavailable || quantity >= stock}><FaPlus aria-hidden="true" /></button>
         </div>
         <button className="add-to-cart-button" type="button" onClick={handleAddToCart} disabled={unavailable}>
           {added ? 'Added to cart' : unavailable ? buttonLabel : 'Add to cart'}
@@ -262,10 +272,11 @@ function FarmerPage() {
   }, [highlightedProduceId]);
 
   const avatar = avatarStyles[farmer?.avatarStyle] || avatarStyles.neutral;
+  const AvatarIcon = avatar.icon;
 
   return (
     <section className="page-card farmer-detail-page">
-      <Link className="farmer-back-link" to="/">← Marketplace</Link>
+      <Link className="farmer-back-link" to="/"><FaArrowLeft aria-hidden="true" /> Marketplace</Link>
       {error && <div className="form-error">{error}</div>}
       {loading && !farmer ? (
         <p className="empty-state">Loading farmer...</p>
@@ -273,7 +284,7 @@ function FarmerPage() {
         <>
           <header className="farmer-detail-header">
             <div className="farmer-profile-avatar" style={{ backgroundColor: avatar.color }}>
-              <span>{avatar.symbol}</span>
+              <AvatarIcon aria-hidden="true" />
             </div>
             <div>
               <p className="eyebrow">Farmer profile</p>
@@ -282,7 +293,7 @@ function FarmerPage() {
             </div>
           </header>
           <aside className="safety-notice" role="note">
-            <span className="safety-notice-icon" aria-hidden="true">i</span>
+            <span className="safety-notice-icon" aria-hidden="true"><FaCircleInfo aria-hidden="true" /></span>
             <p>Safety tip: Never pay before you see the produce. Pay on delivery or on pickup. Farmers Father will never ask you to pay through a link or a phone call.</p>
           </aside>
           <div className="farmer-detail-listings-heading">

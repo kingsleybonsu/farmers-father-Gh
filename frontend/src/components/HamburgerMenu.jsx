@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { FaBars, FaCartShopping, FaMoon, FaSun } from 'react-icons/fa6';
 
 function HamburgerMenu({
   isAuthenticated,
@@ -17,21 +18,15 @@ function HamburgerMenu({
   return (
     <div className="mobile-nav">
       <Link className="cart-nav-link mobile-cart-link" to="/cart" aria-label={`Shopping cart, ${itemCount} items`}>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" />
-          <circle cx="10" cy="20" r="1.2" />
-          <circle cx="18" cy="20" r="1.2" />
-        </svg>
+        <FaCartShopping aria-hidden="true" />
         <span className="cart-count-badge">{itemCount > 99 ? '99+' : itemCount}</span>
       </Link>
-      <button type="button" className="theme-toggle mobile-theme-toggle" onClick={onThemeToggle}>
-        {theme === 'dark' ? '☀️' : '🌙'}
+      <button type="button" className="theme-toggle mobile-theme-toggle" onClick={onThemeToggle} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
+        {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
       </button>
       <button className="hamburger-button" onClick={() => setOpen((prev) => !prev)}>
         <span className="sr-only">Toggle navigation menu</span>
-        <span className="bar" />
-        <span className="bar" />
-        <span className="bar" />
+        <FaBars aria-hidden="true" />
       </button>
       {open && (
         <div className="mobile-menu">
@@ -44,7 +39,7 @@ function HamburgerMenu({
               <Link to="/cart" onClick={() => setOpen(false)}>Cart</Link>
               <Link to="/my-orders" onClick={() => setOpen(false)}>My orders</Link>
               <button type="button" className="mobile-menu-theme-toggle" onClick={onThemeToggle}>
-                {theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode'}
+                {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />} {theme === 'dark' ? 'Light mode' : 'Dark mode'}
               </button>
               <button className="nav-button mobile-logout" onClick={() => { setOpen(false); onBuyerLogout(); }}>
                 Logout
@@ -63,7 +58,7 @@ function HamburgerMenu({
               <Link to="/profile" onClick={() => setOpen(false)}>Profile</Link>
               <Link to="/settings" onClick={() => setOpen(false)}>Settings</Link>
               <button type="button" className="mobile-menu-theme-toggle" onClick={onThemeToggle}>
-                {theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode'}
+                {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />} {theme === 'dark' ? 'Light mode' : 'Dark mode'}
               </button>
               <button className="nav-button mobile-logout" onClick={onLogout}>
                 Logout
@@ -72,7 +67,7 @@ function HamburgerMenu({
           ) : (
             <>
               <button type="button" className="mobile-menu-theme-toggle" onClick={onThemeToggle}>
-                {theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode'}
+                {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />} {theme === 'dark' ? 'Light mode' : 'Dark mode'}
               </button>
               <Link to="/login" onClick={() => setOpen(false)}>
                 Login

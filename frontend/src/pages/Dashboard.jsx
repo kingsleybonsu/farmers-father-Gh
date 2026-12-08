@@ -3,12 +3,20 @@ import { Link } from 'react-router-dom';
 import api from '../api/axios.js';
 import { getUserFriendlyErrorMessage } from '../api/errorMessage.js';
 import { getUnitsForCategory } from '../constants.js';
+import {
+  FaPerson,
+  FaPersonDress,
+  FaPlus,
+  FaSeedling,
+  FaTractor,
+  FaWheatAwn,
+} from 'react-icons/fa6';
 
 const avatarStyles = {
-  male: { symbol: '👨‍🌾', color: '#d9f0ff' },
-  female: { symbol: '👩‍🌾', color: '#fce7f3' },
-  neutral: { symbol: '🌾', color: '#e7f6e9' },
-  farm: { symbol: '🚜', color: '#fff0d5' },
+  male: { icon: FaPerson, color: '#d9f0ff' },
+  female: { icon: FaPersonDress, color: '#fce7f3' },
+  neutral: { icon: FaWheatAwn, color: '#e7f6e9' },
+  farm: { icon: FaTractor, color: '#fff0d5' },
 };
 
 const produceFilters = [
@@ -48,6 +56,7 @@ function Dashboard() {
   const farmerName = localStorage.getItem('farmerName') || 'Farmer';
   const farmerAvatar = localStorage.getItem('farmerAvatar') || 'neutral';
   const currentAvatar = avatarStyles[farmerAvatar] || avatarStyles.neutral;
+  const CurrentAvatarIcon = currentAvatar.icon;
 
   useEffect(() => {
     const fetchMyProduce = async () => {
@@ -226,7 +235,7 @@ function Dashboard() {
       <div className="dashboard-heading">
         <div className="dashboard-user-summary">
           <div className="dashboard-avatar" style={{ backgroundColor: currentAvatar.color }}>
-            <span>{currentAvatar.symbol}</span>
+            <CurrentAvatarIcon aria-hidden="true" />
           </div>
           <div>
             <p className="eyebrow">Farmer workspace</p>
@@ -234,7 +243,7 @@ function Dashboard() {
             <p className="dashboard-subtitle">Keep your listings fresh and ready for buyers.</p>
           </div>
         </div>
-        <Link className="primary-button dashboard-add" to="/sell">+ Add produce</Link>
+        <Link className="primary-button dashboard-add" to="/sell"><FaPlus aria-hidden="true" /> Add produce</Link>
       </div>
       <div className="dashboard-stats">
         <div className="stat-card"><span>Total listings</span><strong>{produce.length}</strong></div>
@@ -275,7 +284,7 @@ function Dashboard() {
         ) : (
           filteredProduce.map((item) => editingId === item._id ? (
             <form key={item._id} className="produce-row produce-row-edit" onSubmit={(event) => { event.preventDefault(); saveChanges(item._id); }}>
-              <div className="produce-row-title"><div className="produce-icon">✿</div><div><input className="inline-name" name="name" value={draft.name} onChange={handleDraftChange} maxLength={30} required /><span className="stock-badge">Editing</span></div></div>
+              <div className="produce-row-title"><div className="produce-icon"><FaSeedling aria-hidden="true" /></div><div><input className="inline-name" name="name" value={draft.name} onChange={handleDraftChange} maxLength={30} required /><span className="stock-badge">Editing</span></div></div>
               <label>Category<select name="category" value={draft.category} onChange={handleDraftChange}><option>Fruits</option><option>Vegetables</option><option>Grains</option><option>Tubers</option><option>Livestock</option></select></label>
               <label>Availability<select name="status" value={draft.status} onChange={handleDraftChange}><option value="available">Available</option><option value="sold_out">Sold out</option><option value="coming_soon">Coming soon</option></select></label>
               <label>Quantity available ({draft.unit})<input name="quantity" type="number" min="1" value={draft.quantity} onChange={handleDraftChange} required /></label>
@@ -296,7 +305,7 @@ function Dashboard() {
             </form>
           ) : (
             <article key={item._id} className="produce-row">
-              <div className="produce-row-title"><div className="produce-icon marketplace-produce-image"><span className="marketplace-image-fallback" aria-hidden="true">✿</span>{item.imageUrl && <img src={item.imageUrl} alt={item.name} loading="lazy" onError={(event) => event.currentTarget.remove()} />}</div><div className="produce-row-description"><h3>{item.name}</h3><p>{item.category} · {item.location} · {item.quantity} {item.unit || 'unit'} available</p></div><div className="produce-row-badges"><span className={`produce-status-badge ${item.status || 'available'}`}>{produceStatusLabels[item.status] || produceStatusLabels.available}</span><span className={`stock-badge ${Number(item.quantity) < 50 ? 'low-stock' : ''}`}>{Number(item.quantity) < 50 ? 'Low stock' : 'In stock'}</span></div></div>
+              <div className="produce-row-title"><div className="produce-icon marketplace-produce-image"><span className="marketplace-image-fallback" aria-hidden="true"><FaSeedling aria-hidden="true" /></span>{item.imageUrl && <img src={item.imageUrl} alt={item.name} loading="lazy" onError={(event) => event.currentTarget.remove()} />}</div><div className="produce-row-description"><h3>{item.name}</h3><p>{item.category} · {item.location} · {item.quantity} {item.unit || 'unit'} available</p></div><div className="produce-row-badges"><span className={`produce-status-badge ${item.status || 'available'}`}>{produceStatusLabels[item.status] || produceStatusLabels.available}</span><span className={`stock-badge ${Number(item.quantity) < 50 ? 'low-stock' : ''}`}>{Number(item.quantity) < 50 ? 'Low stock' : 'In stock'}</span></div></div>
               <strong className="row-price">₵{Number(item.price).toFixed(2)} per {item.unit || 'unit'}</strong>
               <div className="row-actions"><button type="button" className="icon-button" onClick={() => startEditing(item)} aria-label={`Edit ${item.name}`}>Edit</button><button type="button" className="icon-button" onClick={() => openImageEditor(item)} aria-label={`Change image for ${item.name}`}>Edit image</button><button type="button" className="icon-button delete-button" onClick={() => deleteListing(item._id)} disabled={deletingId === item._id} aria-label={`Delete ${item.name}`}>{deletingId === item._id ? '...' : 'Delete'}</button></div>
             </article>
@@ -316,7 +325,7 @@ function Dashboard() {
               ) : imageEditItem.imageUrl ? (
                 <img src={imageEditItem.imageUrl} alt={imageEditItem.name} />
               ) : (
-                <span className="marketplace-image-fallback" aria-hidden="true">✿</span>
+                <span className="marketplace-image-fallback" aria-hidden="true"><FaSeedling aria-hidden="true" /></span>
               )}
             </div>
             <label className="image-edit-file-label" htmlFor="replacement-image">Select a JPG, PNG, or WebP image</label>
