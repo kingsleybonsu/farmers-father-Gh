@@ -191,7 +191,7 @@ function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismis
                 </Link>
 
                 <div className="farmer-produce-list">
-                  {farmer.items.map((item) => {
+                  {farmer.items.slice(0, 1).map((item) => {
                     const status = item.status || 'available';
                     const unavailable = status === 'sold_out' || status === 'coming_soon';
 
@@ -242,11 +242,9 @@ function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismis
                     );
                   })}
                 </div>
-                {farmer.totalProduce > farmer.items.length && (
-                  <Link className="farmer-more-link" to={`/farmers/${farmer.id}`}>
-                    +{farmer.totalProduce - farmer.items.length} more · View farmer
-                  </Link>
-                )}
+                <Link className="farmer-more-link" to={`/farmers/${farmer.id}`}>
+                  {farmer.totalProduce === 1 ? 'View storefront' : `View all ${farmer.totalProduce} products`}
+                </Link>
               </article>
             );
           })

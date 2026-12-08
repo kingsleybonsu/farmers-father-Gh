@@ -138,6 +138,8 @@ exports.getAllProduce = async (req, res, next) => {
   try {
     const { category, search = "" } = req.query;
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+    const searchTerm =
+      typeof search === "string" ? search.trim().slice(0, 100) : "";
     const match = {};
 
     if (
@@ -149,8 +151,8 @@ exports.getAllProduce = async (req, res, next) => {
       match.category = category;
     }
 
-    if (typeof search === "string" && search.trim()) {
-      match.$text = { $search: search.trim().slice(0, 100) };
+    if (searchTerm) {
+      match.$text = { $search: searchTerm };
     }
 
     const [pageResult] = await Produce.aggregate([
@@ -178,26 +180,27 @@ exports.getAllProduce = async (req, res, next) => {
       ? await Produce.aggregate([
           { $match: { ...match, farmer: { $in: pageFarmerIds } } },
           {
+            $sort: searchTerm
+              ? { score: { $meta: "textScore" }, createdAt: -1, _id: 1 }
+              : { createdAt: -1, _id: 1 },
+          },
+          {
             $group: {
               _id: "$farmer",
               farmerName: { $first: "$farmerName" },
               farmName: { $first: "$farmName" },
               avatarStyle: { $first: "$avatarStyle" },
-              items: {
-                $topN: {
-                  output: {
-                    _id: "$_id",
-                    name: "$name",
-                    category: "$category",
-                    status: "$status",
-                    quantity: "$quantity",
-                    unit: "$unit",
-                    price: "$price",
-                    location: "$location",
-                    imageUrl: "$imageUrl",
-                  },
-                  sortBy: { createdAt: -1, _id: 1 },
-                  n: 3,
+              item: {
+                $first: {
+                  _id: "$_id",
+                  name: "$name",
+                  category: "$category",
+                  status: "$status",
+                  quantity: "$quantity",
+                  unit: "$unit",
+                  price: "$price",
+                  location: "$location",
+                  imageUrl: "$imageUrl",
                 },
               },
               totalProduce: { $sum: 1 },
@@ -213,7 +216,7 @@ exports.getAllProduce = async (req, res, next) => {
           farmerName: group.farmerName,
           farmName: group.farmName,
           avatarStyle: group.avatarStyle || "neutral",
-          items: group.items,
+          items: [group.item],
           totalProduce: group.totalProduce,
         },
       ]),
