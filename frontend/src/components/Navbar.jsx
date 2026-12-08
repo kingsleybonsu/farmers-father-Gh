@@ -29,10 +29,10 @@ const suggestionIcons = {
 };
 
 const avatarStyles = {
-  male: { icon: FaPerson, color: '#d9f0ff' },
-  female: { icon: FaPersonDress, color: '#fce7f3' },
-  neutral: { icon: FaWheatAwn, color: '#e7f6e9' },
-  farm: { icon: FaTractor, color: '#fff0d5' },
+  male: { icon: FaPerson },
+  female: { icon: FaPersonDress },
+  neutral: { icon: FaWheatAwn },
+  farm: { icon: FaTractor },
 };
 
 function Navbar({
@@ -157,7 +157,7 @@ function Navbar({
     .split(/\s+/)[0] || 'Account';
   const farmerAvatar = avatarStyles[localStorage.getItem('farmerAvatar')] || avatarStyles.neutral;
   const FarmerAvatarIcon = farmerAvatar.icon;
-  const buyerAvatar = { icon: FaBagShopping, color: '#e7f6e9' };
+  const buyerAvatar = { icon: FaBagShopping };
   const BuyerAvatarIcon = buyerAvatar.icon;
 
   return (
@@ -243,7 +243,7 @@ function Navbar({
                 aria-expanded={accountOpen}
                 aria-controls="buyer-account-menu"
               >
-                <span className="account-avatar" style={{ backgroundColor: buyerAvatar.color }} aria-hidden="true"><BuyerAvatarIcon aria-hidden="true" /></span>
+                <span className="account-avatar" aria-hidden="true"><BuyerAvatarIcon aria-hidden="true" /></span>
                 <span className="account-first-name">{firstName}</span>
                 <FaChevronDown aria-hidden="true" />
               </button>
@@ -278,7 +278,7 @@ function Navbar({
                 aria-expanded={accountOpen}
                 aria-controls="account-menu"
               >
-                <span className="account-avatar" style={{ backgroundColor: farmerAvatar.color }} aria-hidden="true"><FarmerAvatarIcon aria-hidden="true" /></span>
+                <span className="account-avatar" aria-hidden="true"><FarmerAvatarIcon aria-hidden="true" /></span>
                 <span className="account-first-name">{firstName}</span>
                 <FaChevronDown aria-hidden="true" />
               </button>

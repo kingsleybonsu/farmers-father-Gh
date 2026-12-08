@@ -15,10 +15,10 @@ import {
 } from 'react-icons/fa6';
 
 const avatarStyles = {
-  male: { icon: FaPerson, color: '#d9f0ff' },
-  female: { icon: FaPersonDress, color: '#fce7f3' },
-  neutral: { icon: FaWheatAwn, color: '#e7f6e9' },
-  farm: { icon: FaTractor, color: '#fff0d5' },
+  male: { icon: FaPerson },
+  female: { icon: FaPersonDress },
+  neutral: { icon: FaWheatAwn },
+  farm: { icon: FaTractor },
 };
 
 const produceStatusLabels = {
@@ -283,7 +283,7 @@ function FarmerPage() {
       ) : farmer ? (
         <>
           <header className="farmer-detail-header">
-            <div className="farmer-profile-avatar" style={{ backgroundColor: avatar.color }}>
+            <div className="farmer-profile-avatar">
               <AvatarIcon aria-hidden="true" />
             </div>
             <div>

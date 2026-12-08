@@ -18,10 +18,10 @@ const produceStatusLabels = {
   coming_soon: 'Coming soon',
 };
 const avatarStyles = {
-  male: { icon: FaPerson, color: '#d9f0ff' },
-  female: { icon: FaPersonDress, color: '#fce7f3' },
-  neutral: { icon: FaWheatAwn, color: '#e7f6e9' },
-  farm: { icon: FaTractor, color: '#fff0d5' },
+  male: { icon: FaPerson },
+  female: { icon: FaPersonDress },
+  neutral: { icon: FaWheatAwn },
+  farm: { icon: FaTractor },
 };
 
 function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismissed }) {
@@ -180,7 +180,7 @@ function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismis
               <article key={farmer.id} className="farmer-profile-card">
                 <Link className="farmer-profile-link" to={`/farmers/${farmer.id}`}>
                   <div className="farmer-profile-header">
-                    <div className="farmer-profile-avatar" style={{ backgroundColor: avatar.color }}>
+                    <div className="farmer-profile-avatar">
                       <AvatarIcon aria-hidden="true" />
                     </div>
                     <div>

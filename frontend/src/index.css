@@ -407,7 +407,9 @@ button {
   height: 1.75rem;
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 50%;
-  font-size: 1rem;
+  background-color: #1d6a3a;
+  color: #fff;
+  font-size: 1.15rem;
 }
 
 .account-avatar svg {
@@ -648,7 +650,9 @@ button {
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  font-size: 1.6rem;
+  background-color: #1d6a3a;
+  color: #fff;
+  font-size: 1.8rem;
   border: 2px solid rgba(29, 106, 58, 0.12);
   box-shadow: 0 8px 18px rgba(29, 106, 58, 0.08);
 }
@@ -1394,7 +1398,9 @@ select:disabled {
   width: 3.2rem;
   height: 3.2rem;
   border-radius: 50%;
-  font-size: 1.5rem;
+  background-color: #1d6a3a;
+  color: #fff;
+  font-size: 1.7rem;
   border: 2px solid rgba(29, 106, 58, 0.12);
 }
 
@@ -1723,7 +1729,7 @@ select:disabled {
   flex: 0 0 4rem;
   width: 4rem;
   height: 4rem;
-  font-size: 1.8rem;
+  font-size: 2rem;
 }
 
 .farmer-detail-header .eyebrow {
@@ -3714,7 +3720,7 @@ a, button { transition: all 120ms ease; }
     flex-basis: 1.5rem;
     width: 1.5rem;
     height: 1.5rem;
-    font-size: 0.85rem;
+    font-size: 1rem;
   }
 
   .account-first-name {

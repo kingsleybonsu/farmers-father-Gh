@@ -13,10 +13,10 @@ import {
 } from 'react-icons/fa6';
 
 const avatarStyles = {
-  male: { icon: FaPerson, color: '#d9f0ff' },
-  female: { icon: FaPersonDress, color: '#fce7f3' },
-  neutral: { icon: FaWheatAwn, color: '#e7f6e9' },
-  farm: { icon: FaTractor, color: '#fff0d5' },
+  male: { icon: FaPerson },
+  female: { icon: FaPersonDress },
+  neutral: { icon: FaWheatAwn },
+  farm: { icon: FaTractor },
 };
 
 const produceFilters = [
@@ -234,7 +234,7 @@ function Dashboard() {
     <section className="dashboard-page">
       <div className="dashboard-heading">
         <div className="dashboard-user-summary">
-          <div className="dashboard-avatar" style={{ backgroundColor: currentAvatar.color }}>
+          <div className="dashboard-avatar">
             <CurrentAvatarIcon aria-hidden="true" />
           </div>
           <div>
