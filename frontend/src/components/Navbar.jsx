@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import HamburgerMenu from './HamburgerMenu.jsx';
 import logoIcon from '../assets/images/logo-icon-white.png';
 import { useCart } from '../context/CartContext.jsx';
+import { normalizeSearchTerm } from '../utils/search.js';
 import {
   FaBagShopping,
   FaCartShopping,
@@ -59,7 +60,7 @@ function Navbar({
   const { itemCount } = useCart();
   const [searchParams, setSearchParams] = useSearchParams();
   const isMarketplace = location.pathname === '/';
-  const searchQuery = searchParams.get('q') || '';
+  const searchQuery = normalizeSearchTerm(searchParams.get('q'));
   const searchValue = isMarketplace ? searchQuery : draftSearch;
   const suggestionsVisible = isMarketplace
     && searchQuery.trim().length >= 2
@@ -110,7 +111,7 @@ function Navbar({
 
   const handleSearchSubmit = (event) => {
     event.preventDefault();
-    const value = searchValue.trim();
+    const value = normalizeSearchTerm(searchValue);
     setSuggestionsDismissed(true);
     setActiveSuggestion(-1);
     if (isMarketplace) updateMarketplaceQuery(value);

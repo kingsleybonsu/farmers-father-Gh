@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import api from '../api/axios.js';
 import { getUserFriendlyErrorMessage } from '../api/errorMessage.js';
+import { normalizeSearchTerm } from '../utils/search.js';
 import {
   FaCartShopping,
   FaCircleInfo,
@@ -36,11 +37,11 @@ function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismis
   const requestId = useRef(0);
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const searchTerm = searchParams.get('q') || '';
+  const searchTerm = normalizeSearchTerm(searchParams.get('q'));
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
-      setSuggestionQuery(searchTerm.trim());
+      setSuggestionQuery(searchTerm);
     }, 300);
 
     return () => window.clearTimeout(timeoutId);
@@ -73,7 +74,7 @@ function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismis
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
-      setDebouncedSearch(searchTerm.trim());
+      setDebouncedSearch(searchTerm);
     }, 250);
 
     return () => window.clearTimeout(timeoutId);
@@ -176,7 +177,7 @@ function Marketplace({ setSuggestions, setActiveSuggestion, setSuggestionsDismis
             const avatar = avatarStyles[farmer.avatarStyle] || avatarStyles.neutral;
             const AvatarIcon = avatar.icon;
             const previewItem = farmer.items[0];
-            const activeSearch = searchTerm.trim();
+            const activeSearch = searchTerm;
             const searchMatchesPreviewItem = activeSearch && [previewItem?.name, previewItem?.category]
               .some((value) => typeof value === 'string' && value.toLowerCase().includes(activeSearch.toLowerCase()));
             const storefrontCategory = category !== 'All'
