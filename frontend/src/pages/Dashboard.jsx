@@ -223,7 +223,6 @@ function Dashboard() {
     totals.set(unit, (totals.get(unit) || 0) + Number(item.quantity));
     return totals;
   }, new Map());
-  const quantitySummary = Array.from(quantityByUnit, ([unit, quantity]) => `${quantity} ${unit}`).join(' · ');
   const estimatedValue = produce.reduce((total, item) => total + Number(item.quantity) * Number(item.price), 0);
   const filteredProduce = produce.filter((item) => {
     const selectedFilter = produceFilters.find((filter) => filter.id === categoryFilter);
@@ -245,14 +244,38 @@ function Dashboard() {
         </div>
         <Link className="primary-button dashboard-add" to="/sell"><FaPlus aria-hidden="true" /> Add produce</Link>
       </div>
-      <div className="dashboard-stats">
-        <div className="stat-card"><span>Total listings</span><strong>{produce.length}</strong></div>
-        <div className="stat-card"><span>Total quantity</span><strong className="stat-quantity-total">{quantitySummary || '0'}</strong></div>
-        <div className="stat-card"><span>Estimated value</span><strong>₵{estimatedValue.toFixed(2)}</strong></div>
-        <Link className="stat-card dashboard-pending-stat" to="/requests">
-          <span>Pending requests</span>
-          <strong>{pendingRequests === null ? '—' : pendingRequests}</strong>
-        </Link>
+      <div className="dashboard-summary">
+        <section className="farm-overview" aria-labelledby="farm-overview-title">
+          <h2 id="farm-overview-title">Farm overview</h2>
+          <div className="farm-overview-metrics">
+            <div className="farm-overview-metric">
+              <span>Total listings</span>
+              <strong>{produce.length}</strong>
+            </div>
+            <div className="farm-overview-metric">
+              <span>Estimated value</span>
+              <strong>₵{estimatedValue.toFixed(2)}</strong>
+            </div>
+            <Link className="farm-overview-metric dashboard-pending-stat" to="/requests">
+              <span>Pending requests</span>
+              <strong>{pendingRequests === null ? '—' : pendingRequests}</strong>
+            </Link>
+          </div>
+        </section>
+        <section className="inventory-breakdown" aria-labelledby="inventory-breakdown-title">
+          <div className="inventory-breakdown-heading">
+            <h2 id="inventory-breakdown-title">Inventory breakdown</h2>
+            <span>Total quantity by unit</span>
+          </div>
+          <div className="inventory-breakdown-list">
+            {quantityByUnit.size > 0 ? Array.from(quantityByUnit, ([unit, quantity]) => (
+              <div className="inventory-unit" key={unit}>
+                <strong>{quantity}</strong>
+                <span>{unit}</span>
+              </div>
+            )) : <span className="inventory-breakdown-empty">0</span>}
+          </div>
+        </section>
       </div>
       {error && <div className="form-error">{error}</div>}
       {message && <div className="form-success">{message}</div>}
