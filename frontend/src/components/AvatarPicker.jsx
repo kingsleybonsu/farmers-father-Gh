@@ -6,10 +6,10 @@ import {
 } from 'react-icons/fa6';
 
 const avatarOptions = [
-  { id: 'male', label: 'Male', icon: FaPerson, color: '#d9f0ff' },
-  { id: 'female', label: 'Female', icon: FaPersonDress, color: '#fce7f3' },
-  { id: 'neutral', label: 'Neutral', icon: FaWheatAwn, color: '#e7f6e9' },
-  { id: 'farm', label: 'Farm', icon: FaTractor, color: '#fff0d5' },
+  { id: 'male', label: 'Male', icon: FaPerson },
+  { id: 'female', label: 'Female', icon: FaPersonDress },
+  { id: 'neutral', label: 'Neutral', icon: FaWheatAwn },
+  { id: 'farm', label: 'Farm', icon: FaTractor },
 ];
 
 function AvatarPicker({ value, onChange, disabled }) {
@@ -27,7 +27,6 @@ function AvatarPicker({ value, onChange, disabled }) {
               onClick={() => onChange(option.id)}
               aria-label={`Choose ${option.label} avatar`}
               aria-pressed={value === option.id}
-              style={{ backgroundColor: option.color }}
               disabled={disabled}
             >
               <Icon aria-hidden="true" />
