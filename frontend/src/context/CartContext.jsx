@@ -81,7 +81,11 @@ export function CartProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      if (items.length) {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      } else {
+        localStorage.removeItem(CART_STORAGE_KEY);
+      }
     } catch {
       // Cart remains usable in memory when browser storage is unavailable.
     }
@@ -157,7 +161,14 @@ export function CartProvider({ children }) {
     );
   }, []);
 
-  const clearCart = useCallback(() => setItems([]), []);
+  const clearCart = useCallback(() => {
+    setItems([]);
+    try {
+      localStorage.removeItem(CART_STORAGE_KEY);
+    } catch {
+      // Cart remains usable in memory when browser storage is unavailable.
+    }
+  }, []);
   const itemCount = useMemo(
     () => items.reduce((total, item) => total + item.quantity, 0),
     [items],

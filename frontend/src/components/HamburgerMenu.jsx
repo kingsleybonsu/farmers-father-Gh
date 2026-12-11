@@ -55,7 +55,7 @@ function HamburgerMenu({
               <Link to="/profile" onClick={() => setOpen(false)}>Profile</Link>
               <Link to="/settings" onClick={() => setOpen(false)}>Settings</Link>
               <ThemeSwitch theme={theme} onThemeToggle={onThemeToggle} className="mobile-menu-theme-toggle" />
-              <button className="nav-button mobile-logout" onClick={onLogout}>
+              <button className="nav-button mobile-logout" onClick={() => onLogout()}>
                 Logout
               </button>
             </>

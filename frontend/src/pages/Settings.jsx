@@ -97,7 +97,7 @@ function Settings({ onLogout }) {
         </button>
       </form>
       <div className="settings-logout">
-        <button className="secondary-button" type="button" onClick={onLogout}>Log out</button>
+        <button className="secondary-button" type="button" onClick={() => onLogout()}>Log out</button>
       </div>
     </section>
   );

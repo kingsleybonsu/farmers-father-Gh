@@ -22,6 +22,7 @@ import {
   BUYER_SESSION_EXPIRED_EVENT,
   clearStoredBuyerSession,
 } from './api/buyerApi.js';
+import { useCart } from './context/CartContext.jsx';
 
 const PrivateRoute = ({ children, isAuthenticated, sessionExpired }) => {
   const location = useLocation();
@@ -50,6 +51,7 @@ function App({ initialSession, initialBuyerSession }) {
   const [marketplaceSuggestionsDismissed, setMarketplaceSuggestionsDismissed] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const { clearCart } = useCart();
   const startupExpirationHandled = useRef(false);
   const startupBuyerExpirationHandled = useRef(false);
 
@@ -136,15 +138,26 @@ function App({ initialSession, initialBuyerSession }) {
     && location.pathname !== '/cart'
     && !location.pathname.startsWith('/farmers/');
 
-  const handleLogout = (redirectTo = '/', redirectState) => {
+  const clearFarmerAuthentication = () => {
     clearStoredSession();
     setIsAuthenticated(false);
     setFarmerName(null);
     setSessionExpired(false);
+  };
+
+  const handleLogout = (redirectTo = '/', redirectState) => {
+    clearCart();
+    clearFarmerAuthentication();
     navigate(redirectTo, redirectState ? { state: redirectState } : undefined);
   };
 
+  const handleSwitchToBuyerLogin = (redirectState) => {
+    clearFarmerAuthentication();
+    navigate('/login?role=buyer', redirectState ? { state: redirectState } : undefined);
+  };
+
   const handleBuyerLogout = () => {
+    clearCart();
     clearStoredBuyerSession();
     setIsBuyerAuthenticated(false);
     setBuyerName(null);
@@ -203,7 +216,7 @@ function App({ initialSession, initialBuyerSession }) {
         <Routes>
           <Route path="/" element={<><HomeHero isAuthenticated={isAuthenticated} /><Marketplace setSuggestions={setMarketplaceSuggestions} setActiveSuggestion={setActiveMarketplaceSuggestion} setSuggestionsDismissed={setMarketplaceSuggestionsDismissed} /></>} />
           <Route path="/farmers/:farmerId" element={<FarmerPage />} />
-          <Route path="/cart" element={<Cart isAuthenticated={isAuthenticated} isBuyerAuthenticated={isBuyerAuthenticated} onFarmerLogout={handleLogout} />} />
+          <Route path="/cart" element={<Cart isAuthenticated={isAuthenticated} isBuyerAuthenticated={isBuyerAuthenticated} onSwitchToBuyerLogin={handleSwitchToBuyerLogin} />} />
           <Route path="/order-success" element={<OrderSuccess />} />
           <Route path="/register" element={<Register setIsAuthenticated={handleAuthenticated} onBuyerAuthenticated={handleBuyerAuthenticated} />} />
           <Route path="/login" element={<Login setIsAuthenticated={handleAuthenticated} onBuyerAuthenticated={handleBuyerAuthenticated} sessionExpired={sessionExpired} buyerSessionExpired={buyerSessionExpired} />} />

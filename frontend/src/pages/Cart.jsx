@@ -5,7 +5,7 @@ import { getUserFriendlyErrorMessage } from '../api/errorMessage.js';
 import { groupItemsByFarmer, useCart } from '../context/CartContext.jsx';
 import { FaMinus, FaPlus, FaWheatAwn } from 'react-icons/fa6';
 
-function Cart({ isAuthenticated, isBuyerAuthenticated, onFarmerLogout }) {
+function Cart({ isAuthenticated, isBuyerAuthenticated, onSwitchToBuyerLogin }) {
   const {
     items,
     updateQuantity,
@@ -250,7 +250,7 @@ function Cart({ isAuthenticated, isBuyerAuthenticated, onFarmerLogout }) {
             <button
               className="primary-button"
               type="button"
-              onClick={() => onFarmerLogout('/login?role=buyer', { from: '/cart' })}
+              onClick={() => onSwitchToBuyerLogin({ from: '/cart' })}
             >
               Log in as a buyer
             </button>
