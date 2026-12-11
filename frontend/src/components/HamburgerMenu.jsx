@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaBars, FaCartShopping, FaMoon, FaSun } from 'react-icons/fa6';
+import { FaBars, FaCartShopping } from 'react-icons/fa6';
+import ThemeSwitch from './ThemeSwitch.jsx';
 
 function HamburgerMenu({
   isAuthenticated,
@@ -21,9 +22,7 @@ function HamburgerMenu({
         <FaCartShopping aria-hidden="true" />
         <span className="cart-count-badge">{itemCount > 99 ? '99+' : itemCount}</span>
       </Link>
-      <button type="button" className="theme-toggle mobile-theme-toggle" onClick={onThemeToggle} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
-        {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
-      </button>
+      <ThemeSwitch theme={theme} onThemeToggle={onThemeToggle} className="mobile-theme-toggle" />
       <button className="hamburger-button" onClick={() => setOpen((prev) => !prev)}>
         <span className="sr-only">Toggle navigation menu</span>
         <FaBars aria-hidden="true" />
@@ -38,9 +37,7 @@ function HamburgerMenu({
               <div className="mobile-farmer mobile-menu-heading">Hello, {buyerName}</div>
               <Link to="/cart" onClick={() => setOpen(false)}>Cart</Link>
               <Link to="/my-orders" onClick={() => setOpen(false)}>My orders</Link>
-              <button type="button" className="mobile-menu-theme-toggle" onClick={onThemeToggle}>
-                {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />} {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-              </button>
+              <ThemeSwitch theme={theme} onThemeToggle={onThemeToggle} className="mobile-menu-theme-toggle" />
               <button className="nav-button mobile-logout" onClick={() => { setOpen(false); onBuyerLogout(); }}>
                 Logout
               </button>
@@ -57,18 +54,14 @@ function HamburgerMenu({
               <Link to="/produce" onClick={() => setOpen(false)}>My produce</Link>
               <Link to="/profile" onClick={() => setOpen(false)}>Profile</Link>
               <Link to="/settings" onClick={() => setOpen(false)}>Settings</Link>
-              <button type="button" className="mobile-menu-theme-toggle" onClick={onThemeToggle}>
-                {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />} {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-              </button>
+              <ThemeSwitch theme={theme} onThemeToggle={onThemeToggle} className="mobile-menu-theme-toggle" />
               <button className="nav-button mobile-logout" onClick={onLogout}>
                 Logout
               </button>
             </>
           ) : (
             <>
-              <button type="button" className="mobile-menu-theme-toggle" onClick={onThemeToggle}>
-                {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />} {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-              </button>
+              <ThemeSwitch theme={theme} onThemeToggle={onThemeToggle} className="mobile-menu-theme-toggle" />
               <Link to="/login" onClick={() => setOpen(false)}>
                 Login
               </Link>

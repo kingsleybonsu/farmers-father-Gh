@@ -4,6 +4,7 @@ import HamburgerMenu from './HamburgerMenu.jsx';
 import logoIcon from '../assets/images/logo-icon-white.png';
 import { useCart } from '../context/CartContext.jsx';
 import { normalizeSearchTerm } from '../utils/search.js';
+import ThemeSwitch from './ThemeSwitch.jsx';
 import {
   FaBagShopping,
   FaCartShopping,
@@ -12,10 +13,8 @@ import {
   FaLeaf,
   FaLocationDot,
   FaMagnifyingGlass,
-  FaMoon,
   FaPerson,
   FaPersonDress,
-  FaSun,
   FaTractor,
   FaUser,
   FaWheatAwn,
@@ -253,9 +252,7 @@ function Navbar({
                   <Link role="menuitem" to="/" onClick={closeAccountMenu}>Marketplace</Link>
                   <Link role="menuitem" to="/cart" onClick={closeAccountMenu}>Cart</Link>
                   <Link role="menuitem" to="/my-orders" onClick={closeAccountMenu}>My orders</Link>
-                  <button role="menuitem" type="button" onClick={onThemeToggle}>
-                    {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />} {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-                  </button>
+                  <ThemeSwitch theme={theme} onThemeToggle={onThemeToggle} className="account-theme-switch" />
                   <div className="account-menu-separator" role="separator" />
                   <button role="menuitem" className="account-menu-logout" type="button" onClick={() => { closeAccountMenu(); onBuyerLogout(); }}>
                     Logout
@@ -289,9 +286,7 @@ function Navbar({
                   <Link role="menuitem" to="/produce" onClick={closeAccountMenu}>My produce</Link>
                   <Link role="menuitem" to="/profile" onClick={closeAccountMenu}>Profile</Link>
                   <Link role="menuitem" to="/settings" onClick={closeAccountMenu}>Settings</Link>
-                  <button role="menuitem" type="button" onClick={onThemeToggle}>
-                    {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />} {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-                  </button>
+                  <ThemeSwitch theme={theme} onThemeToggle={onThemeToggle} className="account-theme-switch" />
                   <div className="account-menu-separator" role="separator" />
                   <button role="menuitem" className="account-menu-logout" type="button" onClick={() => { closeAccountMenu(); onLogout(); }}>
                     Logout
@@ -302,9 +297,7 @@ function Navbar({
           </>
         ) : (
           <>
-            <button type="button" className="theme-toggle nav-theme-icon" onClick={onThemeToggle} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Light mode' : 'Dark mode'}>
-              {theme === 'dark' ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
-            </button>
+            <ThemeSwitch theme={theme} onThemeToggle={onThemeToggle} className="nav-theme-icon" />
             <Link className="nav-link" to="/login">Login</Link>
             <Link className="nav-button nav-auth-button" to="/register">Register</Link>
           </>
