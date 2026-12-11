@@ -3184,6 +3184,10 @@ select:disabled {
   font-weight: 700;
 }
 
+:root[data-theme='dark'] .hero-section .secondary-button {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
 
 
 .site-footer {
